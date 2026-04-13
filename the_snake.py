@@ -36,7 +36,7 @@ pygame.init()
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
 
 # Заголовок окна игрового поля:
-pygame.display.set_caption('Змейка')
+pygame.display.set_caption("Змейка")
 
 # Настройка времени:
 clock = pygame.time.Clock()
@@ -59,7 +59,7 @@ class Apple(GameObject):
     def randomize_position(self):
         return (
             randint(0, GRID_WIDTH - 1) * GRID_SIZE,
-            randint(0, GRID_HEIGHT - 1) * GRID_SIZE
+            randint(0, GRID_HEIGHT - 1) * GRID_SIZE,
         )
 
     def draw(self):
@@ -93,10 +93,7 @@ class Snake(GameObject):
         self.update_direction()
         cur_x, cur_y = self.get_head_position()
         dir_x, dir_y = self.direction
-        new_position = (
-            cur_x + dir_x * GRID_SIZE,
-            cur_y + dir_y * GRID_SIZE
-        )
+        new_position = (cur_x + dir_x * GRID_SIZE, cur_y + dir_y * GRID_SIZE)
 
         if (
             new_position[0] < 0
@@ -167,5 +164,5 @@ def main():
         pygame.display.update()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
